@@ -1,0 +1,135 @@
+
+/* =========================================
+   FINANCIAL TRANSACTION COLORS
+   ========================================= */
+
+:root {
+    --expense-red: #FF5C65;
+    --expense-red-bg: rgba(255, 92, 101, 0.12);
+
+    --income-blue: #55A9FF;
+    --income-blue-bg: rgba(85, 169, 255, 0.12);
+}
+
+
+/* MONEY GOING OUT */
+
+.expense-amount {
+    color: var(--expense-red);
+    font-weight: 700;
+}
+
+.expense-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: var(--expense-red);
+    background: var(--expense-red-bg);
+    border: 1px solid rgba(255, 92, 101, 0.25);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* MONEY COMING IN */
+
+.income-amount {
+    color: var(--income-blue);
+    font-weight: 700;
+}
+
+.income-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: var(--income-blue);
+    background: var(--income-blue-bg);
+    border: 1px solid rgba(85, 169, 255, 0.25);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+/* TRANSACTION ROWS */
+
+.transaction-expense {
+    border-left: 3px solid var(--expense-red);
+}
+
+.transaction-income {
+    border-left: 3px solid var(--income-blue);
+}
+
+.transaction-expense:hover {
+    background: rgba(255, 92, 101, 0.045);
+}
+
+.transaction-income:hover {
+    background: rgba(85, 169, 255, 0.045);
+}
+
+
+/* FINANCIAL SUMMARY CARDS */
+
+.expense-card {
+    border-top: 3px solid var(--expense-red);
+}
+
+.income-card {
+    border-top: 3px solid var(--income-blue);
+}
+
+.balance-card {
+    border-top: 3px solid var(--gold);
+}
+
+
+/* TRANSACTION AMOUNT INDICATORS */
+
+.amount-out::before {
+    content: "− ";
+}
+
+.amount-in::before {
+    content: "+ ";
+}
+
+
+/* CATEGORY BADGES */
+
+.category-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(212, 175, 55, 0.10);
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+}
+
+
+/* TRANSACTION ICONS */
+
+.transaction-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1rem;
+}
+
+.transaction-icon.out {
+    color: var(--expense-red);
+    background: var(--expense-red-bg);
+}
+
+.transaction-icon.in {
+    color: var(--income-blue);
+    background: var(--income-blue-bg);
+}
