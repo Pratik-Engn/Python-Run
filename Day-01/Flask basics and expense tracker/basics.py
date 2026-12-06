@@ -33,7 +33,7 @@ def register():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    return "<h1>Login</h1>"
+    return render_template('login.html')
 
 
 @app.route('/logout', methods=['GET', 'POST'])

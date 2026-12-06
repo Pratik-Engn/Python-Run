@@ -3,33 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{%Block title%}Expense Tracker{%EndBlock%}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/Style.css') }}">
 </head>
 <body>
     <nav>
         <a href="{{ url_for('home') }}"><strong>Expense Tracker</strong></a>
         <div>
-            {%if session.get('user_id')%}
+            {% if session.get('user_id') %}
                 <a href="{{ url_for('dashboard') }}">Dashboard</a>
-                <a href="{{ url_for('expenses') }}">expenses</a>
-                <a href="{{ url_for('add') }}">add</a>
+                <a href="{{ url_for('expenses') }}">Expenses</a>
+                <a href="{{ url_for('add_expense') }}">Add</a>
                 <a href="{{ url_for('logout') }}">Logout</a>
-            {%else%}
+            {% else %}
                 <a href="{{ url_for('login') }}">Login</a>
-                <a href="{{url_for('register')}}"></a>
-                {%endif%}
-        </div class="container">
-           {% with messages=get_flashed_messages(with_category=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                            <div class="alert alert-{{ category }}">{{ message }}</div>
-                        {% endfor %}
-                 
-                {% endif %}
-                {%block content%}{%endblock%}
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
         </div>
-        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='Js/main.js') }}"></script>
 </body>
 </html>
