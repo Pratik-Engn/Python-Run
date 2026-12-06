@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
 {% block content %}
+    <div class="card" style="text-align: center;" padding: 3rem;>
     <h1>Welcome to Expense Tracker</h1>
-    <p>Track your expenses easily and efficiently.</p>
+    <p style="color: aqua; margin: 1rem 0">Track your expenses easily and efficiently.</p>
+    <a href="{{ url_for('register') }}" class="btn">Get  </a>
+    <a href="{{ url_for('login') }}" class="btn">Login</a>
+    </div>
 {% endblock %}

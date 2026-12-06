@@ -3,6 +3,15 @@ from flask import Flask, request, render_template, redirect, url_for, flash, ses
 app = Flask(__name__)
 app.secret_key = "change-this-to-something-secret"
 
+user_expenses = [
+    {'description': 'Groceries',        'amount': 850,  'category': 'Food'},
+    {'description': 'Uber ride',        'amount': 220,  'category': 'Transport'},
+    {'description': 'Lunch',            'amount': 400,  'category': 'Food'},
+    {'description': 'Electricity bill', 'amount': 1200, 'category': 'Bills'},
+    {'description': 'Ola ride',         'amount': 180,  'category': 'Transport'},
+    {'description': 'Netflix',          'amount': 499,  'category': 'Entertainment'},
+]
+
 
 @app.route('/')
 def home():
@@ -16,7 +25,19 @@ def expenses():
 
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
-    return "<h1>Dashboard</h1>"
+    total=0
+    for exp in user_expenses:
+        total += exp['amount']
+
+    transaction_count=len(user_expenses)
+
+    categories = []
+    for exp in user_expenses:
+        categories.append(exp['category'])
+
+    n_categories = len(set(categories))
+
+    return render_template('dashboard.html', total=total, transaction_count=transaction_count, n_categories=n_categories)
 
 
 @app.route('/add', methods=['GET', 'POST'])

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard- Expense Tracker{% endblock %}
+{% block content %}
+    <h2 style="margin: bottom 1rem; color: var(--gold);">Welcome</h2>
+    <p>Here you can view and manage your expenses.</p>
+    <div class="summary-grid">
+      <div class="summary-grid">
+         <h3>{{ total }}</h3>
+         <p style="margin: bottom 1rem; color: var(--gold);">Total Expenses</p>
+      </div>
+      <div class="summary-grid">
+         <h3>{{ transaction_count }}</h3>
+         <p style="margin: bottom 1rem; color: var(--gold);">Transaction</p>
+      </div><div class="summary-grid">
+         <h3>{{ n_categories }}</h3>
+         <p style="margin: bottom 1rem; color: var(--gold);">Categories</p>
+      </div>
+    </div>
+{% endblock %}
