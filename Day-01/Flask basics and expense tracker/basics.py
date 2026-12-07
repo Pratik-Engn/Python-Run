@@ -32,6 +32,7 @@ def dashboard():
     transaction_count=len(user_expenses)
 
     categories = []
+    breakdown = {}
     for exp in user_expenses:
         categories.append(exp['category'])
     if exp ['category'] in breakdown:

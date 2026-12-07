@@ -18,15 +18,17 @@
     </div>
 
    <div class="card">
-     <h3>Spending by Category</h3>
-     {% if breakdown %}
-       <ul>
-         {% for category, amount in breakdown.items() %}
-           <li>{{ category }}: {{ amount }}</li>
-         {% endfor %}
-       </ul>
-     {% else %}
-       <p>No expenses recorded yet.</p>
-     {% endif %}
+     <h3: style="margin: bottom 1rem; color: var(--gold);">Spending by Category</h3>
+       {%if spend_by_category %}
+       {% for category, amount in spend_by_category.items() %}
+         <div>
+            <span>{{ category }}:</span>
+            <span>{{ amount }}</span>
+
+         </div>
+      {% endfor %}
+      {% else %}
+         <p>No expenses found.</p>
+      {% endif %}
    </div>
 {% endblock %}
