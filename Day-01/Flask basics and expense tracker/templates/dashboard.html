@@ -1,34 +1,58 @@
-{% extends "base.html" %}
-{% block title %}Dashboard- Expense Tracker{% endblock %}
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Expense Tracker{% endblock %}
+
 {% block content %}
-    <h2 style="margin: bottom 1rem; color: var(--gold);">Welcome</h2>
+
+    <h2 style="margin-bottom: 1rem; color: var(--gold);">
+        Welcome
+    </h2>
+
     <p>Here you can view and manage your expenses.</p>
+
     <div class="summary-grid">
-      <div class="summary-grid">
-         <h3>{{ total }}</h3>
-         <p style="margin: bottom 1rem; color: var(--gold);">Total Expenses</p>
-      </div>
-      <div class="summary-grid">
-         <h3>{{ transaction_count }}</h3>
-         <p style="margin: bottom 1rem; color: var(--gold);">Transaction</p>
-      </div><div class="summary-grid">
-         <h3>{{ n_categories }}</h3>
-         <p style="margin: bottom 1rem; color: var(--gold);">Categories</p>
-      </div>
+
+        <div class="card">
+            <h3>{{ total }}</h3>
+            <p>Total Expenses</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ transaction_count }}</h3>
+            <p>Transactions</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ n_categories }}</h3>
+            <p>Categories</p>
+        </div>
+
     </div>
 
-   <div class="card">
-     <h3: style="margin: bottom 1rem; color: var(--gold);">Spending by Category</h3>
-       {%if spend_by_category %}
-       {% for category, amount in spend_by_category.items() %}
-         <div>
-            <span>{{ category }}:</span>
-            <span>{{ amount }}</span>
+    <div class="card">
 
-         </div>
-      {% endfor %}
-      {% else %}
-         <p>No expenses found.</p>
-      {% endif %}
-   </div>
+        <h3>Spending by Category</h3>
+
+        {% if spend_by_category %}
+
+            {% for category, amount in spend_by_category.items() %}
+
+                <div>
+                    <span>{{ category }}:</span>
+                    <span>{{ amount }}</span>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                No expense yet!
+                <a href="{{ url_for('add_expense') }}">Add one</a>.
+            </p>
+
+        {% endif %}
+
+    </div>
+
 {% endblock %}
