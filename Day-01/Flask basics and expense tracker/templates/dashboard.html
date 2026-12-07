@@ -16,4 +16,17 @@
          <p style="margin: bottom 1rem; color: var(--gold);">Categories</p>
       </div>
     </div>
+
+   <div class="card">
+     <h3>Spending by Category</h3>
+     {% if breakdown %}
+       <ul>
+         {% for category, amount in breakdown.items() %}
+           <li>{{ category }}: {{ amount }}</li>
+         {% endfor %}
+       </ul>
+     {% else %}
+       <p>No expenses recorded yet.</p>
+     {% endif %}
+   </div>
 {% endblock %}

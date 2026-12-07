@@ -34,6 +34,10 @@ def dashboard():
     categories = []
     for exp in user_expenses:
         categories.append(exp['category'])
+    if exp ['category'] in breakdown:
+        breakdown[exp['category']] += exp['amount']
+    else :
+        breakdown[exp['category']] = exp['amount']
 
     n_categories = len(set(categories))
 
