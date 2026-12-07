@@ -20,7 +20,7 @@ def home():
 
 @app.route('/expenses', methods=['GET', 'POST'])
 def expenses():
-    return "<h1>Expense List</h1>"
+    return render_template('expenses.html', expenses=user_expenses)
 
 
 @app.route('/dashboard', methods=['GET', 'POST'])
