@@ -4,12 +4,12 @@ app = Flask(__name__)
 app.secret_key = "change-this-to-something-secret"
 
 user_expenses = [
-    {'description': 'Groceries',        'amount': 850,  'category': 'Food'},
-    {'description': 'Uber ride',        'amount': 220,  'category': 'Transport'},
-    {'description': 'Lunch',            'amount': 400,  'category': 'Food'},
-    {'description': 'Electricity bill', 'amount': 1200, 'category': 'Bills'},
-    {'description': 'Ola ride',         'amount': 180,  'category': 'Transport'},
-    {'description': 'Netflix',          'amount': 499,  'category': 'Entertainment'},
+    {'Id': 1, 'description': 'Groceries',        'amount': 850,  'category': 'Food'},
+    {'Id': 2, 'description': 'Uber ride',        'amount': 220,  'category': 'Transport'},
+    {'Id': 3, 'description': 'Lunch',            'amount': 400,  'category': 'Food'},
+    {'Id': 4, 'description': 'Electricity bill', 'amount': 1200, 'category': 'Bills'},
+    {'Id': 5, 'description': 'Ola ride',         'amount': 180,  'category': 'Transport'},
+    {'Id': 6, 'description': 'Netflix',          'amount': 499,  'category': 'Entertainment'},
 ]
 
 
@@ -21,6 +21,16 @@ def home():
 @app.route('/expenses', methods=['GET', 'POST'])
 def expenses():
     return render_template('expenses.html', expenses=user_expenses)
+
+
+@app.route('/expenses/delete/<int:expense_Id>', methods=['POST'])
+def delete_expense(expense_Id):
+    user_expenses[:] = [
+        expense for expense in user_expenses
+        if expense['Id'] != expense_Id
+    ]
+
+    return redirect(url_for('expenses'))
 
 
 @app.route('/dashboard', methods=['GET', 'POST'])
