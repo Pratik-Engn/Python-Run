@@ -15,7 +15,7 @@ user_expenses = [
 
 @app.route('/')
 def home():
-    flash("Welcome to the Expense Tracker!", "info")
+    flash("Welcome to the Expense Tracker!", "Success")
     return render_template('home.html')
 
 
