@@ -4,17 +4,18 @@ app = Flask(__name__)
 app.secret_key = "change-this-to-something-secret"
 
 user_expenses = [
-    {'Id': 1, 'description': 'Groceries',        'amount': 850,  'category': 'Food'},
-    {'Id': 2, 'description': 'Uber ride',        'amount': 220,  'category': 'Transport'},
-    {'Id': 3, 'description': 'Lunch',            'amount': 400,  'category': 'Food'},
-    {'Id': 4, 'description': 'Electricity bill', 'amount': 1200, 'category': 'Bills'},
-    {'Id': 5, 'description': 'Ola ride',         'amount': 180,  'category': 'Transport'},
-    {'Id': 6, 'description': 'Netflix',          'amount': 499,  'category': 'Entertainment'},
+    {'Id': 1, 'description': 'Groceries',        'amount': 850.99,  'category': 'Food', 'date': '2024-06-01'},
+    {'Id': 2, 'description': 'Uber ride',        'amount': 220.00,  'category': 'Transport', 'date': '2024-06-02'},
+    {'Id': 3, 'description': 'Lunch',            'amount': 400.00,  'category': 'Food', 'date': '2024-06-03'},
+    {'Id': 4, 'description': 'Electricity bill', 'amount': 1200.00, 'category': 'Bills', 'date': '2024-06-04'},
+    {'Id': 5, 'description': 'Ola ride',         'amount': 180.00,  'category': 'Transport', 'date': '2024-06-05'},
+    {'Id': 6, 'description': 'Netflix',          'amount': 499.00,  'category': 'Entertainment', 'date': '2024-06-06'},
 ]
 
 
 @app.route('/')
 def home():
+    flash("Welcome to the Expense Tracker!", "info")
     return render_template('home.html')
 
 

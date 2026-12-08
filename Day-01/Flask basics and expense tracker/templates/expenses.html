@@ -29,7 +29,7 @@
 
             <div style="display:flex; align-items:center; gap:1rem;">
 
-                <span class="amount">₹{{ expense.amount }}</span>
+                <span class="amount">₹{{ expense.amount | round(4) }}</span>
 
                 <form method="POST"
                       action="{{ url_for('delete_expense', expense_Id=expense.Id) }}"
