@@ -120,14 +120,21 @@ def login():
     if form.validate_on_submit():
         email = form.email.data
         password = form.password.data
-        # Here you would typically check the credentials against your database
-        flash('Login successful!', 'success')
-        return redirect(url_for('dashboard'))
+        for user in users:
+            if user['email'] == email and check_password_hash(user['password'], password):
+                session['user_id'] = user['id']
+                session['username'] = user['username']
+                flash(f"Welcome back, {user['username']}!", 'success')
+                return redirect(url_for('dashboard'))
+        
+        flash('Invalid email or password.', 'danger')
+        return redirect(url_for('login'))
     return render_template('login.html', form=form)
 
 
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():
+    session.clear()
     return "<h1>Logout</h1>"
 
 
