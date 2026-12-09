@@ -69,13 +69,17 @@ def register():
     form = RegistrationForm()
 
     if form.validate_on_submit():
-        return "Registration Successful!"
+        username = form.username.data
+        email = form.email.data 
+        password = form.password.data
+        flash(f'Account created for {username}!', 'success')
+        return redirect(url_for('login'))
 
     return render_template('register.html', form=form)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    return render_template('login.html')
+    return render_template('login.html', form=request.form)
 
 
 @app.route('/logout', methods=['GET', 'POST'])
