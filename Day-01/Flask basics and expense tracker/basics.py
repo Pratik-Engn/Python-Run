@@ -1,4 +1,5 @@
 import email
+from tabnanny import check
 
 from flask import Flask, request, render_template, redirect, url_for, flash, session
 from forms import ExpenseForm, RegistrationForm,LoginForm
@@ -17,6 +18,9 @@ user_expenses = [
 ]
 users=[]
 
+def check_user_logged_in():
+    return 'user_id' in session
+
 @app.route('/')
 def home():
     flash("Welcome to the Expense Tracker!", "Success")
@@ -25,6 +29,9 @@ def home():
 
 @app.route('/expenses', methods=['GET', 'POST'])
 def expenses():
+    if not check_user_logged_in():
+        flash('Please log in to access the expenses.', 'danger')
+        return redirect(url_for('login'))
     return render_template('expenses.html', expenses=user_expenses)
 
 
@@ -40,6 +47,10 @@ def delete_expense(expense_Id):
 
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
+    if not check_user_logged_in():
+        flash('Please log in to access the dashboard.', 'danger')
+        return redirect(url_for('login'))
+
     total=0
     for exp in user_expenses:
         total += exp['amount']
