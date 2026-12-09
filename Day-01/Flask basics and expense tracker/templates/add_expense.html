@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+
+<div class="expense-container">
+
+    <h2>Add New Expense</h2>
+
+    <form method="POST">
+
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.description.label }}
+            {{ form.description(placeholder="e.g. Lunch at restaurant") }}
+
+            {% for error in form.description.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.amount.label }}
+            {{ form.amount(placeholder="0.00") }}
+
+            {% for error in form.amount.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.category.label }}
+            {{ form.category() }}
+
+            {% for error in form.category.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.date.label }}
+            {{ form.date() }}
+
+            {% for error in form.date.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(value="Add Expense") }}
+
+    </form>
+
+</div>
+
+{% endblock %}
