@@ -1,5 +1,5 @@
 from flask import Flask, request, render_template, redirect, url_for, flash, session
-from forms import RegistrationForm
+from forms import RegistrationForm,LoginForm
 app = Flask(__name__)
 app.secret_key = "d29b6d4bf26ffc368bcde17a78c67e7cc85779907ed1722a6b7eafedf53dcf3c"
 
@@ -79,7 +79,14 @@ def register():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    return render_template('login.html', form=request.form)
+    form = LoginForm()
+    if form.validate_on_submit():
+        email = form.email.data
+        password = form.password.data
+        # Here you would typically check the credentials against your database
+        flash('Login successful!', 'success')
+        return redirect(url_for('dashboard'))
+    return render_template('login.html', form=form)
 
 
 @app.route('/logout', methods=['GET', 'POST'])

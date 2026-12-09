@@ -191,3 +191,132 @@ h1 {
     color: #ff6b6b;
     font-size: 13px;
 }
+/* Login Page */
+
+.login-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #111827;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+.login-container h2 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-container label {
+    display: block;
+    color: #d4af37;
+    margin: 15px 0 8px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    background: #1f2937;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.login-container input[type="submit"] {
+    margin-top: 22px;
+    background: #d4af37;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container input[type="submit"]:hover {
+    background: #f1cc55;
+}
+
+.login-container .error {
+    color: #ff6b6b;
+    font-size: 13px;
+}
+
+
+/* LOGIN PAGE */
+
+.login-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #111827;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+.login-container h2 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-container .form-group {
+    margin-bottom: 20px;
+}
+
+.login-container label {
+    display: block;
+    color: #d4af37;
+    margin-bottom: 8px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    background: #1f2937;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.login-container input[type="submit"] {
+    margin-top: 10px;
+    background: #d4af37;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-container input[type="submit"]:hover {
+    background: #f1cc55;
+}
+
+.login-container .error {
+    color: #ff6b6b;
+    font-size: 13px;
+}
+
+.login-footer {
+    text-align: center;
+    color: #d4af37;
+    margin-top: 25px;
+}
+
+.login-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    color: #d4af37;
+}
