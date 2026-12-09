@@ -137,3 +137,57 @@ h1 {
     color: white;
 }
 }
+/* Registration Page */
+
+.register-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #111827;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+}
+
+.register-container h2 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-container label {
+    display: block;
+    color: #d4af37;
+    margin: 15px 0 8px;
+}
+
+.register-container input {
+    width: 100%;
+    padding: 12px;
+    background: #1f2937;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.register-container input:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.register-container input[type="submit"] {
+    margin-top: 22px;
+    background: #d4af37;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.register-container input[type="submit"]:hover {
+    background: #f1cc55;
+}
+
+.register-container .error {
+    color: #ff6b6b;
+    font-size: 13px;
+}

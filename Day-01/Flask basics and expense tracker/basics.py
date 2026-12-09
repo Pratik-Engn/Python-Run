@@ -1,7 +1,7 @@
 from flask import Flask, request, render_template, redirect, url_for, flash, session
-
+from forms import RegistrationForm
 app = Flask(__name__)
-app.secret_key = "change-this-to-something-secret"
+app.secret_key = "d29b6d4bf26ffc368bcde17a78c67e7cc85779907ed1722a6b7eafedf53dcf3c"
 
 user_expenses = [
     {'Id': 1, 'description': 'Groceries',        'amount': 850.99,  'category': 'Food', 'date': '2024-06-01'},
@@ -65,8 +65,13 @@ def add_expense():
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-    return "<h1>Register</h1>"
 
+    form = RegistrationForm()
+
+    if form.validate_on_submit():
+        return "Registration Successful!"
+
+    return render_template('register.html', form=form)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
