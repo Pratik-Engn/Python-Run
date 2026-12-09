@@ -1,6 +1,9 @@
+import email
+
 from flask import Flask, request, render_template, redirect, url_for, flash, session
 from forms import ExpenseForm, RegistrationForm,LoginForm
 from datetime import date
+from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = "d29b6d4bf26ffc368bcde17a78c67e7cc85779907ed1722a6b7eafedf53dcf3c"
 
@@ -12,7 +15,7 @@ user_expenses = [
     {'Id': 5, 'description': 'Ola ride',         'amount': 180.00,  'category': 'Transport', 'date': '2024-06-05'},
     {'Id': 6, 'description': 'Netflix',          'amount': 499.00,  'category': 'Entertainment', 'date': '2024-06-06'},
 ]
-
+users=[]
 
 @app.route('/')
 def home():
@@ -67,21 +70,45 @@ def add_expense():
         category = form.category.data
         date = form.date.data
         description = form.description.data
+        #to do to add to data base
+
+        
 
         flash('Expense added successfully!', 'success')
         return redirect(url_for('expenses'))
 
     return render_template('add_expense.html', form=form)
 
+
+        
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-
     form = RegistrationForm()
 
     if form.validate_on_submit():
+
         username = form.username.data
-        email = form.email.data 
+        email = form.email.data
         password = form.password.data
+
+        for user in users:
+            if user['email'] == email:
+                flash('Email already exists. Please choose a different one.', 'danger')
+                return render_template('register.html', form=form)
+
+            if user['username'] == username:
+                flash('Username already exists. Try a new user name.', 'danger')
+                return render_template('register.html', form=form)
+
+        User_details = {
+            'id': len(users) + 1,
+            'username': username,
+            'email': email,
+            'password': generate_password_hash(password)
+        }
+
+        users.append(User_details)
+
         flash(f'Account created for {username}!', 'success')
         return redirect(url_for('login'))
 
