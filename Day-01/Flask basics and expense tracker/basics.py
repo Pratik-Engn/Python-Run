@@ -26,7 +26,7 @@ class User(db.Model):
     email = db.Column(db.String(50), nullable=False, unique=True)
     password = db.Column(db.String(50), nullable=False)
     expenses = db.relationship('Expense', backref='user', lazy=True)
-    def __repr__(self):
+    def __str__(self):
         return f"User('{self.username}', '{self.email}')"
 class Expense(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -35,6 +35,9 @@ class Expense(db.Model):
     category = db.Column(db.String(50), nullable=False)
     date = db.Column(db.DateTime, nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+
+    def __str__(self):
+        return f"Expense('{self.description}', '{self.amount}', '{self.category}')"
 
 def check_user_logged_in():
     return 'user_id' in session
