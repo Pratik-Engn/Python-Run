@@ -5,18 +5,27 @@ from flask import Flask, request, render_template, redirect, url_for, flash, ses
 from forms import ExpenseForm, RegistrationForm,LoginForm
 from datetime import date
 from werkzeug.security import generate_password_hash, check_password_hash
+from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
-app.secret_key = "d29b6d4bf26ffc368bcde17a78c67e7cc85779907ed1722a6b7eafedf53dcf3c"
+app.config['SECRET_KEY'] = "d29b6d4bf26ffc368bcde17a78c67e7cc85779907ed1722a6b7eafedf53dcf3c"
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///expenses.db'
 
-user_expenses = [
-    {'Id': 1, 'description': 'Groceries',        'amount': 850.99,  'category': 'Food', 'date': '2024-06-01'},
-    {'Id': 2, 'description': 'Uber ride',        'amount': 220.00,  'category': 'Transport', 'date': '2024-06-02'},
-    {'Id': 3, 'description': 'Lunch',            'amount': 400.00,  'category': 'Food', 'date': '2024-06-03'},
-    {'Id': 4, 'description': 'Electricity bill', 'amount': 1200.00, 'category': 'Bills', 'date': '2024-06-04'},
-    {'Id': 5, 'description': 'Ola ride',         'amount': 180.00,  'category': 'Transport', 'date': '2024-06-05'},
-    {'Id': 6, 'description': 'Netflix',          'amount': 499.00,  'category': 'Entertainment', 'date': '2024-06-06'},
-]
-users=[]
+#user_expenses = [
+ #   {'Id': 1, 'description': 'Groceries',        'amount': 850.99,  'category': 'Food', 'date': '2024-06-01'},
+  #  {'Id': 2, 'description': 'Uber ride',        'amount': 220.00,  'category': 'Transport', 'date': '2024-06-02'},
+   # {'Id': 3, 'description': 'Lunch',            'amount': 400.00,  'category': 'Food', 'date': '2024-06-03'},
+  #  {'Id': 4, 'description': 'Electricity bill', 'amount': 1200.00, 'category': 'Bills', 'date': '2024-06-04'},
+   # {'Id': 5, 'description': 'Ola ride',         'amount': 180.00,  'category': 'Transport', 'date': '2024-06-05'},
+   #{'Id': 6, 'description': 'Netflix',          'amount': 499.00,  'category': 'Entertainment', 'date': '2024-06-06'},
+#]
+#users=[]
+db = SQLAlchemy(app)
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(150), nullable=False, unique=True)
+    email = db.Column(db.String(150), nullable=False, unique=True)
+    password = db.Column(db.String(200), nullable=False)
+
 
 def check_user_logged_in():
     return 'user_id' in session
@@ -64,21 +73,21 @@ def dashboard():
     breakdown = {}
     for exp in user_expenses:
         categories.append(exp['category'])
-    if exp ['category'] in breakdown:
-        breakdown[exp['category']] += exp['amount']
-    else :
-        breakdown[exp['category']] = exp['amount']
+        if exp ['category'] in breakdown:
+            breakdown[exp['category']] += exp['amount']
+        else:
+            breakdown[exp['category']] = exp['amount']
 
     n_categories = len(set(categories))
 
-    return render_template('dashboard.html', total=total, transaction_count=transaction_count, n_categories=n_categories)
+    return render_template('dashboard.html', total=total, transaction_count=transaction_count, n_categories=n_categories,spend_by_category=breakdown)
 
 
 @app.route('/add', methods=['GET', 'POST'])
 def add_expense():
     if not check_user_logged_in():
-            flash('Please log in to access the expenses.', 'danger')
-            return redirect(url_for('login'))
+        flash('Please log in to add expenses.', 'danger')
+        return redirect(url_for('login'))
 
     form = ExpenseForm()
 
