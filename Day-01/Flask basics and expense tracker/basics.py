@@ -37,6 +37,9 @@ def expenses():
 
 @app.route('/expenses/delete/<int:expense_Id>', methods=['POST'])
 def delete_expense(expense_Id):
+    if not check_user_logged_in():
+            flash('Please log in to access the expenses.', 'danger')
+            return redirect(url_for('login'))
     user_expenses[:] = [
         expense for expense in user_expenses
         if expense['Id'] != expense_Id
@@ -73,6 +76,9 @@ def dashboard():
 
 @app.route('/add', methods=['GET', 'POST'])
 def add_expense():
+    if not check_user_logged_in():
+            flash('Please log in to access the expenses.', 'danger')
+            return redirect(url_for('login'))
 
     form = ExpenseForm()
 
