@@ -26,6 +26,8 @@ class User(db.Model):
     email = db.Column(db.String(50), nullable=False, unique=True)
     password = db.Column(db.String(50), nullable=False)
     expenses = db.relationship('Expense', backref='user', lazy=True)
+    def __repr__(self):
+        return f"User('{self.username}', '{self.email}')"
 class Expense(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     description = db.Column(db.String(100), nullable=False)
