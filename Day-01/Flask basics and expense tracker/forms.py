@@ -21,6 +21,6 @@ class ExpenseForm(FlaskForm):
     amount = StringField('Amount', validators=[DataRequired(), NumberRange(min=0.01, message='Amount must be greater than zero')])
     category = StringField('Category', validators=[DataRequired()])
     ch = [('Food', 'Food'), ('Transport', 'Transport'), ('Entertainment', 'Entertainment'), ('Utilities', 'Utilities'), ('Other', 'Other')]
-    date = StringField( 'Date',validators=[DataRequired()],default=date.today().strftime('%Y-%m-%d'))
+    #date = StringField( 'Date',validators=[DataRequired()],default=date.today().strftime('%Y-%m-%d'))
     description = StringField('Description', validators=[DataRequired()])
     submit = SubmitField('Add Expense')
