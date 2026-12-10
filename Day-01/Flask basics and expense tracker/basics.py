@@ -69,30 +69,50 @@ def delete_expense(expense_Id):
     return redirect(url_for('expenses'))
 
 
+    
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
+
     if not check_user_logged_in():
         flash('Please log in to access the dashboard.', 'danger')
         return redirect(url_for('login'))
 
-    total=0
+    # Get the currently logged-in user
+    user = db.session.get(User, session['user_id'])
+
+    if user is None:
+        session.clear()
+        return redirect(url_for('login'))
+
+    # Fetch expenses belonging to this user
+    user_expenses = user.expenses
+
+    # Calculate total expenses
+    total = 0
     for exp in user_expenses:
-        total += exp['amount']
+        total += exp.amount
 
-    transaction_count=len(user_expenses)
+    # Count transactions
+    transaction_count = len(user_expenses)
 
-    categories = []
+    # Category-wise breakdown
     breakdown = {}
+
     for exp in user_expenses:
-        categories.append(exp['category'])
-        if exp ['category'] in breakdown:
-            breakdown[exp['category']] += exp['amount']
+        if exp.category in breakdown:
+            breakdown[exp.category] += exp.amount
         else:
-            breakdown[exp['category']] = exp['amount']
+            breakdown[exp.category] = exp.amount
 
-    n_categories = len(set(categories))
+    n_categories = len(breakdown)
 
-    return render_template('dashboard.html', total=total, transaction_count=transaction_count, n_categories=n_categories,spend_by_category=breakdown)
+    return render_template(
+        'dashboard.html',
+        total=total,
+        transaction_count=transaction_count,
+        n_categories=n_categories,
+        spend_by_category=breakdown)
+
 
 
 @app.route('/add', methods=['GET', 'POST'])
@@ -109,8 +129,8 @@ def add_expense():
         date = form.date.data
         description = form.description.data
         #to do to add to data base
-
-        
+    
+     
 
         flash('Expense added successfully!', 'success')
         return redirect(url_for('expenses'))
@@ -119,6 +139,7 @@ def add_expense():
 
 
         
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegistrationForm()
@@ -129,28 +150,23 @@ def register():
         email = form.email.data
         password = form.password.data
 
-        for user in users:
-            if user['email'] == email:
-                flash('Email already exists. Please choose a different one.', 'danger')
-                return render_template('register.html', form=form)
+        # Check whether the user already exists
+        existing_user = User.query.filter((User.email == email) | (User.username == username)).first()
 
-            if user['username'] == username:
-                flash('Username already exists. Try a new user name.', 'danger')
-                return render_template('register.html', form=form)
+        if existing_user:
+            flash('Username or email already exists.', 'danger')
+            return render_template('register.html', form=form)
 
-        User_details = {
-            'id': len(users) + 1,
-            'username': username,
-            'email': email,
-            'password': generate_password_hash(password)
-        }
-
-        users.append(User_details)
+       
+        new_user = User(username=username,email=email,password=generate_password_hash(password))
+        db.session.add(new_user)
+        db.session.commit()
 
         flash(f'Account created for {username}!', 'success')
         return redirect(url_for('login'))
 
     return render_template('register.html', form=form)
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -158,12 +174,12 @@ def login():
     if form.validate_on_submit():
         email = form.email.data
         password = form.password.data
-        for user in users:
-            if user['email'] == email and check_password_hash(user['password'], password):
-                session['user_id'] = user['id']
-                session['username'] = user['username']
-                flash(f"Welcome back, {user['username']}!", 'success')
-                return redirect(url_for('dashboard'))
+        user = User.query.filter((User.email == email)).first()
+        if user and check_password_hash(user.password, password):
+            session['user_id'] = user.id
+            session['username'] = user.username
+            flash(f"Welcome back, {user.username}!", 'success')
+            return redirect(url_for('dashboard'))
         
         flash('Invalid email or password.', 'danger')
         return redirect(url_for('login'))
