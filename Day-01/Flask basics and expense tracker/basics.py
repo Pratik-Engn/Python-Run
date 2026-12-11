@@ -48,12 +48,26 @@ def home():
     return render_template('home.html')
 
 
+
 @app.route('/expenses', methods=['GET', 'POST'])
 def expenses():
+
+    # Step 1: Check whether the user is logged in
     if not check_user_logged_in():
-        flash('Please log in to access the expenses.', 'danger')
+        flash('Please log in to access your expenses.', 'danger')
         return redirect(url_for('login'))
-    return render_template('expenses.html', expenses=user_expenses)
+
+    # Step 2: Retrieve the logged-in user from database
+    current_user = db.session.get(User, session['user_id'])
+
+    # Step 3: Retrieve expenses belonging to this user
+    user_expenses = current_user.expenses if current_user else []
+
+    # Step 4: Display expenses
+    return render_template(
+        'expenses.html',
+        expenses=user_expenses
+    )
 
 
 @app.route('/expenses/delete/<int:expense_Id>', methods=['POST'])
@@ -63,7 +77,7 @@ def delete_expense(expense_Id):
             return redirect(url_for('login'))
     user_expenses[:] = [
         expense for expense in user_expenses
-        if expense['Id'] != expense_Id
+        if expense.id != expense_Id
     ]
 
     return redirect(url_for('expenses'))
@@ -174,15 +188,16 @@ def login():
     if form.validate_on_submit():
         email = form.email.data
         password = form.password.data
-        user = User.query.filter((User.email == email)).first()
-        if user and check_password_hash(user.password, password):
-            session['user_id'] = user.id
-            session['username'] = user.username
-            flash(f"Welcome back, {user.username}!", 'success')
+        existing_user = User.query.filter((User.email == email)).first()
+    
+        if existing_user and check_password_hash(existing_user.password, password):
+            session['user_id'] = existing_user.id
+            session['username'] = existing_user.username
+            flash(f"Welcome back, {existing_user.username}!", 'success')
             return redirect(url_for('dashboard'))
         
         flash('Invalid email or password.', 'danger')
-        return redirect(url_for('login'))
+       
     return render_template('login.html', form=form)
 
 
