@@ -2,7 +2,14 @@ from datetime import datetime
 from datetime import date
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
+from wtforms import (
+    StringField,
+    PasswordField,
+    SubmitField,
+    DateField,
+    FloatField,
+    SelectField
+)
 from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange
 
 class RegistrationForm(FlaskForm):
@@ -18,9 +25,8 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Login')
 
 class ExpenseForm(FlaskForm):
-    amount = StringField('Amount', validators=[DataRequired(), NumberRange(min=0.01, message='Amount must be greater than zero')])
-    category = StringField('Category', validators=[DataRequired()])
-    ch = [('Food', 'Food'), ('Transport', 'Transport'), ('Entertainment', 'Entertainment'), ('Utilities', 'Utilities'), ('Other', 'Other')]
-    #date = StringField( 'Date',validators=[DataRequired()],default=date.today().strftime('%Y-%m-%d'))
+    amount = FloatField('Amount', validators=[DataRequired(), NumberRange(min=0.01, message='Amount must be greater than zero')])
+    category = SelectField('Category', choices=[('Food', 'Food'), ('Transport', 'Transport'), ('Entertainment', 'Entertainment'), ('Utilities', 'Utilities'), ('Other', 'Other')], validators=[DataRequired()])
+    date = DateField('Date', validators=[DataRequired()], default=date.today)
     description = StringField('Description', validators=[DataRequired()])
     submit = SubmitField('Add Expense')
