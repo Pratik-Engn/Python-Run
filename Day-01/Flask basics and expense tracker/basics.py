@@ -129,8 +129,10 @@ def dashboard():
 
 
 
+
 @app.route('/add', methods=['GET', 'POST'])
 def add_expense():
+
     if not check_user_logged_in():
         flash('Please log in to add expenses.', 'danger')
         return redirect(url_for('login'))
@@ -138,13 +140,30 @@ def add_expense():
     form = ExpenseForm()
 
     if form.validate_on_submit():
+
         amount = form.amount.data
         category = form.category.data
         date = form.date.data
         description = form.description.data
-        #to do to add to data base
-    
-     
+
+        # Get currently logged-in user
+        current_user = db.session.get(User, session['user_id'])
+
+        # Convert date into datetime
+        expense_date = datetime.combine(date, datetime.min.time())
+
+        # Create Expense object
+        new_expense = Expense(
+            amount=amount,
+            category=category,
+            date=expense_date,
+            description=description,
+            user_id=current_user.id
+        )
+
+        # Save expense to database
+        db.session.add(new_expense)
+        db.session.commit()
 
         flash('Expense added successfully!', 'success')
         return redirect(url_for('expenses'))
